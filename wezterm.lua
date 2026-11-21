@@ -451,11 +451,11 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, cfg, hover, max_width)
     local group_color = tab_colors[tostring(tab.tab_id)]
     if group_color and TAB_GROUP_COLORS[group_color] then
         local colors = TAB_GROUP_COLORS[group_color]
-        local indicator = '● '
+        -- Background-only colorization: the group color is the whole indicator.
         return {
             { Background = { Color = colors.bg } },
             { Foreground = { Color = colors.fg } },
-            { Text = ' ' .. indicator .. title .. ' ' },
+            { Text = ' ' .. title .. ' ' },
         }
     end
 

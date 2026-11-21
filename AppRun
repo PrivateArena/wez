@@ -4,6 +4,19 @@ HERE="$(dirname "$(readlink -f "${0}")")"
 #export HOME="${HERE}/home"
 #export XDG_CONFIG_HOME="${HERE}/config"
 
+# Automatically link ~/.local/share/wezterm to your portable data folder if it isn't already
+TARGET_DATA="${HOME}/.local/share/wezterm"
+if [ ! -L "$TARGET_DATA" ]; then
+    # If a real directory exists there from before, move it or let the user know,
+    # otherwise safely create the symlink
+    if [ -d "$TARGET_DATA" ] && [ ! -e "${HERE}/data/sessions" ]; then
+        cp -rn "$TARGET_DATA"/* "${HERE}/data/" 2>/dev/null
+        rm -rf "$TARGET_DATA"
+    fi
+    mkdir -p "${HOME}/.local/share"
+    ln -sfn "${HERE}/data" "$TARGET_DATA"
+fi
+
 export UNION_PRELOAD="${HERE}"
 export WEZTERM_CONFIG_FILE="${HERE}/wezterm.lua"
 #export LD_PRELOAD="${HERE}/libunionpreload.so"
